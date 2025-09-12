@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar Week 3 - Healthy Lifestyle</title>
+
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Kavoon&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">    
+    
+    <!--- tailwindcss cdn -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+        @theme{
+            --color-green: #C2E66E;
+            --color-yellow: #FFCB65;
+            --color-orange: #FFA257;
+            --color-gray: #E1E1E2;
+            --color-gray-text: #52545B;
+            --color-gray-doff: #8A8C90;
+            --color-black: #272932;
+            --color-gray-menu: #8C8D8C;
+        }
+
+       @layer utilities {
+            .font-poppins {
+                font-family: 'Poppins', sans-serif;
+            }
+            
+        }
+    </style>
+
+
+</head>
+<body>
+   
+     <!-- Mobile Header with Hamburger (ALWAYS VISIBLE ON MOBILE) -->
+    <header class="flex items-center justify-between fixed w-full top-0 z-50 block md:hidden bg-white shadow-md p-4">
+        <div class="flex items-center">
+            <img src="./image/Logo-mini.svg" alt="Logo" class="w-8 rounded-lg mr-3">
+        </div>
+        <p class="font-poppins text-[20px] font-semibold text-black">Healthy Menu</p>
+        <!-- HAMBURGER BUTTON -->
+        <button id="mobile-menu-btn" class="text-gray-600 hover:text-primary transition-colors p-2">
+            <img src="./image/icon/menu.svg" alt="" class="w-8">
+        </button>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-50 opacity-0 invisible transition-all duration-300 md:hidden">
+        <div id="mobile-menu" class="bg-white w-80 max-w-sm h-full shadow-lg transform -translate-x-full transition-transform duration-300 ease-in-out">
+            <div class="p-6">
+                <!-- Mobile Logo -->
+                <div class="flex items-center mb-8 pb-4 border-b border-gray-doff">
+                    <img src="./image/Logo.svg" alt="Logo" class="w-35 rounded-lg mr-4">
+                </div>
+                
+                <!-- Mobile Navigation -->
+                <div class="space-y-3">
+                    <a href="#" class="flex items-center p-3 rounded-lg transition-colors">
+                        <img src="./image/icon/dashboard.svg" alt="" class=" w-6 text-center mr-4 ">
+                        <span class="font-poppins font-medium text-[16px] text-gray-menu ">Dashboard</span>
+                    </a>
+                    <a href="#" class="flex items-center p-3 rounded-lg transition-colors">
+                        <img src="./image/icon/calender.svg" alt="" class=" w-6 text-center mr-4 ">
+                        <span class="font-poppins font-medium text-[16px] text-gray-menu ">Calendar</span>
+                    </a>
+                    <a href="#" class="flex items-center p-3 rounded-lg transition-colors">
+                        <img src="./image/icon/mealplaln.svg" alt="" class=" w-6 text-center mr-4 ">
+                        <span class="font-poppins font-medium text-[16px] text-gray-menu ">Meal Plan</span>
+                    </a>
+                    <a href="#" class="flex items-center p-3 rounded-lg bg-green transition-colors">
+                        <img src="./image/icon/healty.svg" alt="" class=" w-6 text-center mr-4 text-black" style="filter: invert(0) brightness(0)">
+                        <span class="font-poppins font-medium text-[16px] text-black">Healty Menu</span>
+                    </a>
+                    <a href="#" class="flex items-center p-3 rounded-lg transition-colors">
+                        <img src="./image/icon/food.svg" alt="" class=" w-6 text-center mr-4 ">
+                        <span class="font-poppins font-medium text-[16px] text-gray-menu ">Food Diary</span>
+                    </a>
+                    <a href="#" class="flex items-center p-3 rounded-lg transition-colors">
+                        <img src="./image/icon/progress.svg" alt="" class=" w-6 text-center mr-4 ">
+                        <span class="font-poppins font-medium text-[16px] text-gray-menu ">Progress</span>
+                    </a>
+                </div>
+
+                <!-- Logout -->
+                <div class="mt-8 pt-4 border-t border-gray-doff">
+                    <button id="close-mobile-menu" class="flex w-full  items-center p-3 rounded-lg hover:bg-gray-100 transition-colors mt-4">
+                        <img src="./image/icon/logout.svg" alt="Logout" class="w-6 text-center mr-4">
+                        <span class="font-poppins font-medium text-[16px] text-gray-menu ">Logout</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex">
+        <!-- Desktop/Tablet -->
+        <aside class="hidden md:flex md:flex-col md:w-20 lg:w-52 xl:w-52 bg-white shadow-lg h-screen fixed left-0 top-0 z-30">
+            
+            <!-- Logo -->
+            <div class="p-6 border-b border-gray-200 flex items-center ">
+                <img src="./image/Logo.svg" alt="Logo" class="w-35 rounded-lg hidden lg:block">
+                <img src="./image/Logo-mini.svg" alt="" class="w-10 h-10 rounded-lg lg:hidden">
+            </div>
+
+            <!-- Navigation -->
+            <div class="flex-1 p-4 space-y-2">
+                <!-- dashboard -->
+                <div class="relative group">
+                    <a href="#" class="flex items-center justify-center lg:justify-start p-3 rounded-lg text-gray-menu hover:bg-gray-100 transition-colors">
+                        <img src="./image/icon/dashboard.svg" alt="" class="w-6">
+                        <span class="font-poppins text-[14px] ml-4 font-medium hidden lg:block">Dashboard</span>
+                    </a>
+                    <div class="absolute left-full ml-2 px-3 py-2 bg-gray-800 text-white text-sm rounded opacity-0 
+                                group-hover:opacity-100 transition-opacity duration-200 pointer-events-none 
+                                md:block lg:hidden whitespace-nowrap z-50">
+                        Dashboard
+                    </div>
+                </div>
+
+                <!-- Calendar -->
+                <div class="relative group">
+                    <a href="#" class="flex items-center justify-center lg:justify-start p-3 rounded-lg text-gray-menu hover:bg-gray-100 transition-colors">
+                        <img src="./image/icon/calender.svg" alt="" class="w-6">
+                        <span class="font-poppins text-[14px] ml-4 font-medium hidden lg:block">Calendar</span>
+                    </a>
+                    <div class="absolute left-full ml-2 px-3 py-2 bg-gray-800 text-white text-sm rounded opacity-0 
+                                group-hover:opacity-100 transition-opacity duration-200 pointer-events-none 
+                                md:block lg:hidden whitespace-nowrap z-50">
+                        Calendar
+                    </div>
+                </div>
+
+                <!-- Meal Plan -->
+                <div class="relative group">
+                    <a href="#" class="flex items-center justify-center lg:justify-start p-3 rounded-lg text-gray-menu hover:bg-gray-100 transition-colors">
+                        <img src="./image/icon/mealplaln.svg" alt="" class="w-6">
+                        <span class="font-poppins text-[14px] ml-4 font-medium hidden lg:block">Meal Plan</span>
+                    </a>
+                    <div class="absolute left-full ml-2 px-3 py-2 bg-gray-800 text-white text-sm rounded opacity-0 
+                                group-hover:opacity-100 transition-opacity duration-200 pointer-events-none 
+                                md:block lg:hidden whitespace-nowrap z-50">
+                        Meal Plan
+                    </div>
+                </div>
+
+                <!-- Active Menu  -->
+                <div class="relative group">
+                    <a href="#" class="flex items-center justify-center lg:justify-start p-3 rounded-lg bg-green">
+                        <img src="./image/icon/healty.svg" alt="" class="w-6 text-black" style="filter: invert(0) brightness(0)">
+                        <span class="font-poppins text-[14px] ml-4 text-black font-medium hidden lg:block">Healty Menu</span>
+                    </a>
+                    <!-- Tooltip tablet view -->
+                    <div class="absolute left-full ml-2 px-3 py-2 bg-gray-800 text-white text-sm rounded opacity-0 
+                                group-hover:opacity-100 transition-opacity duration-200 pointer-events-none 
+                                md:block lg:hidden whitespace-nowrap z-50">
+                        Healty Menu
+                    </div>
+                </div>
+
+                <!-- Food Diary -->
+                <div class="relative group">
+                    <a href="#" class="flex items-center justify-center lg:justify-start p-3 rounded-lg text-gray-menu hover:bg-gray-100 transition-colors">
+                        <img src="./image/icon/food.svg" alt="" class="w-6">
+                        <span class="font-poppins text-[14px] ml-4 font-medium hidden lg:block">Food Diary</span>
+                    </a>
+                    <div class="absolute left-full ml-2 px-3 py-2 bg-gray-800 text-white text-sm rounded opacity-0 
+                                group-hover:opacity-100 transition-opacity duration-200 pointer-events-none 
+                                md:block lg:hidden whitespace-nowrap z-50">
+                        Team
+                    </div>
+                </div>
+
+                <!-- Progress -->
+                <div class="relative group">
+                    <a href="#" class="flex items-center justify-center lg:justify-start p-3 rounded-lg text-gray-menu hover:bg-gray-100 transition-colors">
+                        <img src="./image/icon/progress.svg" alt="" class="w-6">
+                        <span class="font-poppins text-[14px] ml-4 font-medium hidden lg:block">Progress</span>
+                    </a>
+                    <div class="absolute left-full ml-2 px-3 py-2 bg-gray-800 text-white text-sm rounded opacity-0 
+                                group-hover:opacity-100 transition-opacity duration-200 pointer-events-none 
+                                md:block lg:hidden whitespace-nowrap z-50">
+                        Settings
+                    </div>
+                </div>
+            </div>
+
+            <!-- logout -->
+            <div class="relative group p-4 border-t border-gray-doff">
+                <div class="flex items-center justify-center lg:justify-start p-3 rounded-lg text-gray-menu hover:bg-gray-100 transition-colors">
+                    <button class="flex items-center focus:outline-none">
+                        <img src="./image/icon/logout.svg" alt="" class="w-6 text-center mr-4">
+                        <span class="font-poppins font-medium text-[14px] text-gray-menu hidden lg:block">Logout</span>
+                    </button>
+                    <div class="absolute left-full ml-2 px-3 py-2 bg-gray-800 text-white text-sm rounded opacity-0 
+                                group-hover:opacity-100 transition-opacity duration-200 pointer-events-none 
+                                md:block lg:hidden whitespace-nowrap z-50">
+                        Logout
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main  -->
+        <div class="flex-1 pt-20 md:pt-0 md:ml-20 lg:ml-64 xl:ml-72 p-6">
+            <div class="max-w-7xl mx-auto">
+                <!-- Header -->
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold text-gray-900 mb-2">Dashboard</h1>
+                    <p class="text-gray-menu">Welcome back! Here's what's happening with your projects.</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <div class="flex items-center">
+                            <div class="p-2 bg-blue-100 rounded-lg">
+                                <i class="fas fa-users text-blue-600"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm text-gray-500">Total Users</p>
+                                <p class="text-2xl font-bold text-gray-900">2,543</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <div class="flex items-center">
+                            <div class="p-2 bg-green-100 rounded-lg">
+                                <i class="fas fa-chart-line text-green-600"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm text-gray-500">Revenue</p>
+                                <p class="text-2xl font-bold text-gray-900">$45,210</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <div class="flex items-center">
+                            <div class="p-2 bg-purple-100 rounded-lg">
+                                <i class="fas fa-folder text-purple-600"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm text-gray-500">Projects</p>
+                                <p class="text-2xl font-bold text-gray-900">127</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <div class="flex items-center">
+                            <div class="p-2 bg-orange-100 rounded-lg">
+                                <i class="fas fa-tasks text-orange-600"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-sm text-gray-500">Tasks</p>
+                                <p class="text-2xl font-bold text-gray-900">1,456</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Demo Content -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h2 class="text-xl font-bold text-gray-900 mb-4">Recent Activity</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                            <div class="w-2 h-2 bg-green-400 rounded-full mr-4"></div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-gray-900">New user registration</p>
+                                <p class="text-xs text-gray-500">2 minutes ago</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                            <div class="w-2 h-2 bg-blue-400 rounded-full mr-4"></div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-gray-900">Project updated</p>
+                                <p class="text-xs text-gray-500">5 minutes ago</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                            <div class="w-2 h-2 bg-purple-400 rounded-full mr-4"></div>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium text-gray-900">New comment added</p>
+                                <p class="text-xs text-gray-500">10 minutes ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testing Section untuk memastikan responsif -->
+                <div class="mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <h3 class="font-semibold text-blue-900 mb-2">Responsive Test</h3>
+                    <div class="text-sm text-blue-800">
+                        <div class="block md:hidden">📱 Mobile View - Hamburger menu harus terlihat di atas</div>
+                        <div class="hidden md:block lg:hidden">📟 Tablet View - Sidebar tipis dengan icon saja</div>
+                        <div class="hidden lg:block">🖥️ Desktop View - Sidebar penuh dengan icon + text</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileOverlay = document.getElementById('mobile-overlay');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMobileMenuBtn = document.getElementById('close-mobile-menu');
+
+        console.log('Mobile menu elements:', {
+            mobileMenuBtn,
+            mobileOverlay,
+            mobileMenu,
+            closeMobileMenuBtn
+        });
+
+        function openMobileMenu() {
+            console.log('Opening mobile menu...');
+            mobileOverlay.classList.remove('opacity-0', 'invisible');
+            mobileOverlay.classList.add('opacity-100', 'visible');
+            setTimeout(() => {
+                mobileMenu.classList.remove('-translate-x-full');
+                mobileMenu.classList.add('translate-x-0');
+            }, 50);
+        }
+
+        function closeMobileMenu() {
+            console.log('Closing mobile menu...');
+            mobileMenu.classList.remove('translate-x-0');
+            mobileMenu.classList.add('-translate-x-full');
+            setTimeout(() => {
+                mobileOverlay.classList.remove('opacity-100', 'visible');
+                mobileOverlay.classList.add('opacity-0', 'invisible');
+            }, 300);
+        }
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                console.log('Hamburger button clicked!');
+                openMobileMenu();
+            });
+        }
+
+        if (closeMobileMenuBtn) {
+            closeMobileMenuBtn.addEventListener('click', closeMobileMenu);
+        }
+
+        if (mobileOverlay) {
+            mobileOverlay.addEventListener('click', (e) => {
+                if (e.target === mobileOverlay) {
+                    closeMobileMenu();
+                }
+            });
+        }
+
+        // Close mobile menu when window is resized to desktop
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768) {
+                closeMobileMenu();
+            }
+        });
+
+        // Close mobile menu with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileOverlay && !mobileOverlay.classList.contains('invisible')) {
+                closeMobileMenu();
+            }
+        });
+
+        // Debug info
+        console.log('Window width:', window.innerWidth);
+        console.log('Is mobile?', window.innerWidth < 768);
+    </script>
+    
+</body>
+</html>
