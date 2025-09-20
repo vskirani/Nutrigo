@@ -40,12 +40,12 @@
      <!-- Mobile Header  -->
     <div class="flex items-center justify-between fixed w-full top-0 z-50 block md:hidden bg-white shadow-md p-2">
         <div class="flex items-center">
-            <img src="./image/Logo-mini.svg" alt="Logo" class="w-8 rounded-lg mr-3">
+            <img src="./image/Logo-mini.svg" alt="Logo" class="w-8 ml-6 rounded-lg mr-3">
         </div>
         <p class="font-poppins text-[16px] font-semibold text-black">Food Diary</p>
         <!-- HAMBURGER BUTTON -->
         <button id="mobile-menu-btn" class="text-gray-600 hover:text-primary transition-colors p-2">
-            <img src="./image/icon/menu.svg" alt="" class="w-8">
+            <img src="./image/icon/menu.svg" alt="" class="w-8 mr-6">
         </button>
     </div>
 
@@ -65,10 +65,10 @@
                         <span class="font-poppins font-medium text-[14px] text-gray-menu ">Dashboard</span>
                     </a>
                     <a href="#" class="flex items-center p-3 rounded-lg transition-colors">
-                        <img src="./image/icon/mealplaln.svg" alt="" class=" w-6 text-center mr-4 ">
+                        <img src="./image/icon/mealplaln.svg" alt="" class="w-6 text-center mr-4 ">
                         <span class="font-poppins font-medium text-[14px] text-gray-menu ">Meal Plan</span>
                     </a>
-                    <a href="healty.html" class="flex items-center p-3 rounded-lg transition-colors">
+                    <a href="index.html" class="flex items-center p-3 rounded-lg transition-colors">
                         <img src="./image/icon/food.svg" alt="" class=" w-6 text-center mr-4 ">
                         <span class="font-poppins font-medium text-[14px] text-gray-menu ">Healthy Menu</span>
                     </a>
@@ -76,7 +76,7 @@
                         <img src="./image/icon/food.svg" alt="" class=" w-6 text-center mr-4 text-black" style="filter: invert(0) brightness(0)">
                         <span class="font-poppins font-medium text-[14px] text-black">Food Diary</span>
                     </a>
-                    <a href="#" class="flex items-center p-3 rounded-lg transition-colors">
+                    <a href="progress.html" class="flex items-center p-3 rounded-lg transition-colors">
                         <img src="./image/icon/progress.svg" alt="" class=" w-6 text-center mr-4 ">
                         <span class="font-poppins font-medium text-[14px] text-gray-menu ">Progress</span>
                     </a>
@@ -142,7 +142,7 @@
 
                 <!-- Healthy Menu -->
                 <div class="relative group">
-                    <a href="healty.html" class="flex items-center justify-center lg:justify-start p-3 rounded-lg text-gray-menu hover:bg-gray-100 transition-colors">
+                    <a href="index.html" class="flex items-center justify-center lg:justify-start p-3 rounded-lg text-gray-menu hover:bg-gray-100 transition-colors">
                         <img src="./image/icon/healty.svg" alt="" class="w-6">
                         <span class="font-poppins text-[14px] ml-4 font-medium hidden lg:block">Healthy Menu</span>
                     </a>
@@ -169,7 +169,7 @@
 
                 <!-- Progress -->
                 <div class="relative group">
-                    <a href="#" class="flex items-center justify-center lg:justify-start p-3 rounded-lg text-gray-menu hover:bg-gray-100 transition-colors">
+                    <a href="progress.html" class="flex items-center justify-center lg:justify-start p-3 rounded-lg text-gray-menu hover:bg-gray-100 transition-colors">
                         <img src="./image/icon/progress.svg" alt="" class="w-6">
                         <span class="font-poppins text-[14px] ml-4 font-medium hidden lg:block">Progress</span>
                     </a>
@@ -199,7 +199,7 @@
         </aside>
 
         <!-- Main  -->
-        <div class="flex-1 pt-15 md:pt-0 md:ml-20 lg:ml-52 xl:ml-52 p-6">
+        <div class="flex-1 pt-15 md:pt-0 md:ml-20 lg:ml-52 xl:ml-52 w-52 ">
             <!-- navbar -->
             <div class="flex justify-between items-center shadow-[14px] bg-white p-4 md:p-6 border-b border-gray-100 hidden md:flex">
                 <h1 class="font-poppins text-xl font-semibold text-black hidden md:block">Food Diary</h1>
@@ -300,9 +300,211 @@
                     </div>
 
                     
-                 </div>
+                    </div>
+                </div>
 
-                <!-- list -->
+                <!-- list tabel -->
+                <div class="">
+                    <div class="mt-4">
+                            <!-- Progress Photo Card dengan lebar sama seperti Weight Tracking -->
+                            <div class="max-w-full mx-auto bg-white rounded-2xl p-4 shadow-lg">
+                                <div class="flex items-center justify-between mb-3">
+                                    <!-- search and filter -->
+                                     <div class="flex items-center space-x-4">
+                                        <!-- search -->
+                                        <div class="relative  max-w-md">
+                                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                                <img src="./image/icon/search.svg" alt="" class="w-4 h-4 text-gray-400">
+                                            </div>
+                                            <input type="text" placeholder="Search menu" class="font-poppins w-full pl-10 pr-4 py-2 bg-gray-100 border-none rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-green focus:bg-white transition-colors">
+                                        </div>
+
+                                        <!-- filter -->
+                                        <div class="relative inline-block text-left">
+                                            <!-- Button -->
+                                            <button id="dropdownBtn" 
+                                                    class="inline-flex justify-center items-center w-full rounded-md border border-gray-300 bg-white px-4 py-2 font-poppins text-sm font-medium text-gray-700 hover:bg-gray-100 focus:outline-none">
+                                                <img src="./image/icon/filter.svg" alt="" class="w-4 h-4 text-gray-400 px-2">
+                                                    Filter
+                                                <svg class="ml-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                                </svg>
+                                            </button>
+
+                                            <!-- Dropdown menu -->
+                                            <div id="dropdownMenu" 
+                                                class="absolute right-0 mt-2 w-44 origin-top-right rounded-xl bg-white shadow-lg ring-1 ring-black ring-opacity-5 transform scale-95 opacity-0 transition duration-200 ease-out pointer-events-none">
+                                                <div class="py-2">
+                                                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded">Breakfast</a>
+                                                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded">Lunch</a>
+                                                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded">Dinner</a>
+                                                <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 rounded">Snack</a>
+                                               
+                                                </div>
+                                            </div>
+                                        </div>
+                                     </div>
+
+                                     <!-- add and filter baru -->
+                                     <div class="flex items-center space-x-2">
+                                         <button class="hidden md:flex items-center justify-center rounded-md border border-gray-300 bg-green px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 focus:outline-none">
+                                            + Add
+                                         </button>
+                                         <button class="md:hidden flex items-center justify-center rounded-md px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 focus:outline-none">
+                                            <img src="./image/add.svg" alt="" class="w-12 text-gray-400">
+                                         </button>
+                                     </div>
+
+                                </div>
+                                
+                                <!-- Horizontal Scrollable Container -->
+                                <div class="flex overflow-x-auto md:overflow-x-hidden lg:overflow-x-hidden space-x-2 pb-2 scrollbar-hide">
+                                    <!-- Tabel -->
+                                    <table class="flex-shrink-0 relative group md:w-full lg:w-full border-collapse table-auto">
+                                        <thead>
+                                            <tr class="bg-cream">
+                                                <th class="font-poppins text-[12px] font-semibold text-gray-text px-4 py-2"><img src="./image/icon/minus.svg" alt="" class="w-5"></th>
+                                                <th class="font-poppins text-[12px] font-semibold text-gray-text px-4 py-2">Date & Time</th>
+                                                <th class="font-poppins text-[12px] font-semibold text-gray-text px-4 py-2">Category</th>
+                                                <th class="font-poppins text-[12px] font-semibold text-gray-text px-4 py-2">Menu</th>
+                                                <th class="font-poppins text-[12px] font-semibold text-gray-text px-4 py-2">Amount</th>
+                                                <th class="font-poppins text-[12px] font-semibold text-gray-text px-4 py-2">Calories</th>
+                                                <th class="font-poppins text-[12px] font-semibold text-gray-text px-4 py-2">Carbo</th>
+                                                <th class="font-poppins text-[12px] font-semibold text-gray-text px-4 py-2">Protein</th>
+                                                <th class="font-poppins text-[12px] font-semibold text-gray-text px-4 py-2">Fats</th>
+                                                <th class="font-poppins text-[12px] font-semibold text-gray-text px-4 py-2">Sugar</th>
+                                                <th class="font-poppins text-[12px] font-semibold text-gray-text px-4 py-2">Toughts</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            <!-- Breakfast -->
+                                            <tr class="border-b">
+                                            <td class="px-4 py-3">
+                                                <input type="checkbox" class="check-row h-4 w-4 text-green-600">
+                                            </td>
+                                            <td class="text-[12px] text-gray-600 px-4 py-2">2028-09-01, 07:00 AM</td>
+                                            <td class="px-4 py-3">
+                                                <span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-sm font-medium">Breakfast</span>
+                                            </td>
+                                            <td class="text-[12px] text-gray-600 px-4 py-2">Oatmeal with Berries</td>
+                                            <td class="text-[12px] text-gray-600 px-4 py-2">1 bowl</td>
+                                            <td class="text-[12px] text-gray-600 px-4 py-2">350 kcal</td>
+                                            <td class="px-4 py-3"><span class="px-3 py-1 rounded bg-gray-200 text-gray-700 text-xs">60gr</span></td>
+                                            <td class="px-4 py-3"><span class="px-3 py-1 rounded bg-gray-200 text-gray-700 text-xs">10gr</span></td>
+                                            <td class="px-4 py-3"><span class="px-3 py-1 rounded bg-gray-200 text-gray-700 text-xs">5gr</span></td>
+                                            <td class="text-[12px] text-gray-600 px-4 py-2">8gr</td>
+                                            <td class="px-4 py-3">
+                                                <div class="flex items-center rounded bg-orange-100 px-3 py-1">
+                                                    <img src="./image/icon/note.svg" alt="" class="w-4">
+                                                    <p class="text-[12px] text-gray-600 px-2">Energized</p>
+                                                </div>
+                                            </td>
+                                            </tr>
+
+                                            <!-- Lunch -->
+                                            <tr class="border-b">
+                                            <td class="px-4 py-3">
+                                                <input type="checkbox" class="check-row h-4 w-4 text-green-600">
+                                            </td>
+                                            <td class="text-[12px] text-gray-600 px-4 py-2">2028-09-01, 12:30 PM</td>
+                                            <td class="px-4 py-3">
+                                                <span class="px-3 py-1 rounded-full bg-yellow-100 text-yellow-700 text-sm font-medium">Lunch</span>
+                                            </td>
+                                            <td class="text-[12px] text-gray-600 px-4 py-2">Grilled Chicken Wrap</td>
+                                            <td class="text-[12px] text-gray-600 px-4 py-2">1 wrap</td>
+                                            <td class="text-[12px] text-gray-600 px-4 py-2">450 kcal</td>
+                                            <td class="px-4 py-3"><span class="px-3 py-1 rounded bg-gray-200 text-gray-700 text-xs">40gr</span></td>
+                                            <td class="px-4 py-3"><span class="px-3 py-1 rounded bg-gray-200 text-gray-700 text-xs">30gr</span></td>
+                                            <td class="px-4 py-3"><span class="px-3 py-1 rounded bg-gray-200 text-gray-700 text-xs">18gr</span></td>
+                                            <td class="text-[12px] text-gray-600 px-4 py-2">4gr</td>
+                                            <td class="px-4 py-3">
+                                                <div class="flex items-center rounded bg-green-100 px-3 py-1">
+                                                    <img src="./image/icon/note.svg" alt="" class="w-4">
+                                                    <p class="text-[12px] text-gray-600 px-2">Quite Satisfied</p>
+                                                </div>
+                                            </td>
+                                            </tr>
+
+                                            <!-- Snacks -->
+                                            <tr class="border-b">
+                                            <td class="px-4 py-3">
+                                                <input type="checkbox" class="check-row h-4 w-4 text-green-600">
+                                            </td>
+                                            <td class="text-[12px] text-gray-600 px-4 py-2">2028-09-01, 04:00 PM</td>
+                                            <td class="px-4 py-3">
+                                                <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-sm font-medium">Snacks</span>
+                                            </td>
+                                            <td class="text-[12px] text-gray-600 px-4 py-2">Chocolate Bar</td>
+                                            <td class="text-[12px] text-gray-600 px-4 py-2">1 piece</td>
+                                            <td class="text-[12px] text-gray-600 px-4 py-2">200 kcal</td>
+                                            <td class="px-4 py-3"><span class="px-3 py-1 rounded bg-gray-200 text-gray-700 text-xs">25gr</span></td>
+                                            <td class="px-4 py-3"><span class="px-3 py-1 rounded bg-gray-200 text-gray-700 text-xs">3gr</span></td>
+                                            <td class="px-4 py-3"><span class="px-3 py-1 rounded bg-gray-200 text-gray-700 text-xs">8gr</span></td>
+                                            <td class="text-[12px] text-gray-600 px-4 py-2">15gr</td>
+                                            <td class="px-4 py-3">
+                                                <div class="flex items-center rounded bg-red-100 px-3 py-1">
+                                                    <img src="./image/icon/note.svg" alt="" class="w-4">
+                                                    <p class="text-[12px] text-gray-600 px-2">Guilty</p>
+                                                </div>
+                                            </td>
+                                            </tr>
+
+                                            <!-- Dinner -->
+                                            <tr class="border-b">
+                                            <td class="px-4 py-3">
+                                                <input type="checkbox" class="check-row h-4 w-4 text-green-600">
+                                            </td>
+                                            <td class="text-[12px] text-gray-600 px-4 py-2">2028-09-01, 07:30 PM</td>
+                                            <td class="px-4 py-3">
+                                                <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-sm font-medium">Dinner</span>
+                                            </td>
+                                            <td class="text-[12px] text-gray-600 px-4 py-2">Pasta with Cream Sauce</td>
+                                            <td class="text-[12px] text-gray-600 px-4 py-2">1 plate</td>
+                                            <td class="text-[12px] text-gray-600 px-4 py-2">500 kcal</td>
+                                            <td class="px-4 py-3"><span class="px-3 py-1 rounded bg-gray-200 text-gray-700 text-xs">70gr</span></td>
+                                            <td class="px-4 py-3"><span class="px-3 py-1 rounded bg-gray-200 text-gray-700 text-xs">12gr</span></td>
+                                            <td class="px-4 py-3"><span class="px-3 py-1 rounded bg-gray-200 text-gray-700 text-xs">20gr</span></td>
+                                            <td class="text-[12px] text-gray-600 px-4 py-2">10gr</td>
+                                            <td class="px-4 py-3">
+                                                <div class="flex items-center rounded bg-gray-200 px-3 py-1">
+                                                    <img src="./image/icon/note.svg" alt="" class="w-4">
+                                                    <p class="text-[12px] text-gray-600 px-2">Uncomfortable</p>
+                                                </div>
+                                            </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+
+                                    
+                                </div>
+                                
+                                <!-- Pagination -->
+                                <div class="flex items-center justify-between mt-4 pt-4 border-t border-gray-100">
+                                    <p class="font-poppins text-sm text-gray-text">
+                                        Showing <span class="font-semibold text-black">1</span> to <span class="font-semibold text-black">3</span> of <span class="font-semibold text-black">12</span> entries
+                                    </p>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="px-3 py-2 bg-white border border-gray-200 rounded-lg font-poppins text-sm text-gray-text hover:bg-gray-50 transition-colors">
+                                            Previous
+                                        </button>
+                                        <button class="px-3 py-2 bg-green text-black rounded-lg font-poppins text-sm font-medium">
+                                            1
+                                        </button>
+                                        <button class="px-3 py-2 bg-white border border-gray-200 rounded-lg font-poppins text-sm text-gray-text hover:bg-gray-50 transition-colors">
+                                            2
+                                        </button>
+                                        <button class="px-3 py-2 bg-white border border-gray-200 rounded-lg font-poppins text-sm text-gray-text hover:bg-gray-50 transition-colors">
+                                            Next
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                </div> 
+                
+                
 
             </div>
         </div>
@@ -314,6 +516,37 @@
         const mobileOverlay = document.getElementById('mobile-overlay');
         const mobileMenu = document.getElementById('mobile-menu');
         const closeMobileMenuBtn = document.getElementById('close-mobile-menu');
+        const btn = document.getElementById("dropdownBtn");
+        const menu = document.getElementById("dropdownMenu");
+        const checkboxes = document.querySelectorAll(".check-row");
+
+        checkboxes.forEach(cb => {
+            cb.addEventListener("change", () => {
+            const tr = cb.closest("tr"); // cari baris
+            if (cb.checked) {
+                tr.classList.add("bg-cream"); // ubah warna baris
+            } else {
+                tr.classList.remove("bg-cream");
+            }
+            });
+        });
+
+        btn.addEventListener("click", () => {
+            if (menu.classList.contains("opacity-0")) {
+            menu.classList.remove("opacity-0", "scale-95", "pointer-events-none");
+            menu.classList.add("opacity-100", "scale-100");
+            } else {
+            menu.classList.add("opacity-0", "scale-95", "pointer-events-none");
+            menu.classList.remove("opacity-100", "scale-100");
+            }
+        });
+
+        window.addEventListener("click", (e) => {
+            if (!btn.contains(e.target) && !menu.contains(e.target)) {
+            menu.classList.add("opacity-0", "scale-95", "pointer-events-none");
+            menu.classList.remove("opacity-100", "scale-100");
+            }
+        });
 
         console.log('Mobile menu elements:', {
             mobileMenuBtn,
